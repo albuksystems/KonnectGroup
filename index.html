@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konnect Group – Gas, Electricity & Oil Accessories | Mlolongo</title>
+<meta name="description" content="Quality gas, electricity and oil accessories at wholesale prices. Based at Mlolongo Market. Order via WhatsApp today.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F26522;
+    --dark-orange: #C44E10;
+    --navy: #0F1B2D;
+    --navy2: #162032;
+    --steel: #1E3A5F;
+    --cream: #FFF8F3;
+    --white: #FFFFFF;
+    --text: #1A1A1A;
+    --muted: #6B7280;
+    --border: #E8E0D8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-logo {
+    width: 40px; height: 40px; background: var(--orange);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif; font-weight: 800; color: white; font-size: 18px;
+  }
+  .nav-name { font-family: 'Sora', sans-serif; color: white; font-weight: 700; font-size: 16px; }
+  .nav-name span { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange); color: white; padding: 10px 20px;
+    border-radius: 6px; font-weight: 600; font-size: 14px;
+    text-decoration: none; white-space: nowrap;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 64px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(242,101,34,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(242,101,34,0.15);
+    border: 1px solid rgba(242,101,34,0.3);
+    color: var(--orange); font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 20px; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif; font-weight: 800;
+    font-size: clamp(32px, 7vw, 56px); color: white;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero p {
+    color: rgba(255,255,255,0.65); font-size: 16px;
+    max-width: 480px; margin: 0 auto 36px; line-height: 1.7;
+  }
+  .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange); color: white; padding: 14px 28px;
+    border-radius: 6px; font-weight: 600; font-size: 15px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary {
+    background: rgba(255,255,255,0.08); color: white; padding: 14px 28px;
+    border-radius: 6px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.15);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 40px;
+    margin-top: 56px; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 800; color: var(--orange); }
+  .stat-label { color: rgba(255,255,255,0.45); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--orange); padding: 14px 24px;
+    display: flex; justify-content: center; align-items: center;
+    gap: 32px; flex-wrap: wrap;
+  }
+  .trust-item { color: white; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+  /* SECTIONS */
+  section { padding: 64px 24px; }
+  .section-inner { max-width: 860px; margin: 0 auto; }
+  .section-tag { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+  .section-title { font-family: 'Sora', sans-serif; font-size: clamp(24px, 5vw, 36px); font-weight: 800; color: var(--navy); margin-bottom: 16px; line-height: 1.2; }
+  .section-body { color: var(--muted); font-size: 15px; max-width: 560px; line-height: 1.7; margin-bottom: 40px; }
+
+  /* CATEGORIES */
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .cat-card {
+    background: white; border-radius: 12px; padding: 28px 22px; text-align: center;
+    border: 1px solid var(--border); transition: all 0.2s;
+    cursor: pointer;
+  }
+  .cat-card:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(242,101,34,0.12); }
+  .cat-icon { font-size: 40px; margin-bottom: 14px; }
+  .cat-card h3 { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .cat-card p { font-size: 12px; color: var(--muted); }
+
+  /* WHY */
+  .why-section { background: var(--navy); }
+  .why-section .section-title { color: white; }
+  .why-section .section-body { color: rgba(255,255,255,0.55); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .why-card {
+    background: rgba(255,255,255,0.05); border-radius: 10px; padding: 28px 22px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .why-card .w-icon { font-size: 30px; margin-bottom: 14px; }
+  .why-card h4 { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; color: white; margin-bottom: 8px; }
+  .why-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* HOW TO ORDER */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 40px; }
+  .step {
+    text-align: center; padding: 28px 16px;
+    background: white; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .step-num {
+    width: 48px; height: 48px; background: var(--orange); color: white;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 18px;
+    margin: 0 auto 16px;
+  }
+  .step h4 { font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .step p { font-size: 13px; color: var(--muted); }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--dark-orange) 100%);
+    text-align: center; padding: 72px 24px;
+  }
+  .cta-section h2 { font-family: 'Sora', sans-serif; font-size: clamp(28px, 5vw, 40px); font-weight: 800; color: white; margin-bottom: 16px; }
+  .cta-section p { color: rgba(255,255,255,0.85); font-size: 16px; margin-bottom: 36px; }
+  .wa-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: white; color: var(--orange);
+    padding: 16px 36px; border-radius: 8px;
+    font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px;
+    text-decoration: none;
+  }
+  .wa-icon { width: 24px; height: 24px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); padding: 40px 24px; text-align: center;
+  }
+  .footer-brand { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 800; color: white; margin-bottom: 8px; }
+  .footer-brand span { color: var(--orange); }
+  .footer-info { color: rgba(255,255,255,0.45); font-size: 14px; line-height: 1.8; }
+  .footer-info a { color: var(--orange); text-decoration: none; }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 24px 0; }
+  .footer-bottom { color: rgba(255,255,255,0.25); font-size: 12px; }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: #25D366; color: white;
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    text-decoration: none; font-size: 26px;
+    animation: pulse 2.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 32px rgba(37,211,102,0.7); }
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 48px 20px 56px; }
+    .hero-stats { gap: 24px; }
+    .trust-bar { gap: 16px; }
+    nav { padding: 14px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">K</div>
+    <div class="nav-name">Konnect <span>Group</span></div>
+  </div>
+  <a href="https://wa.me/254721423028?text=Hi%20Konnect%20Group%2C%20I%27d%20like%20to%20place%20an%20order." class="nav-cta">📦 Order Now</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⚡ Mlolongo's Energy Accessories Wholesale</div>
+  <h1>
+    Gas. Electricity.<br>Oil. <span>All in One Place.</span>
+  </h1>
+  <p>Quality energy accessories for homes, businesses, and resellers. Wholesale pricing, ready stock, fast delivery — right here in Mlolongo.</p>
+  <div class="hero-buttons">
+    <a href="https://wa.me/254721423028?text=Hi%20Konnect%20Group%2C%20I%27d%20like%20to%20place%20an%20order." class="btn-primary">
+      💬 Order via WhatsApp
+    </a>
+    <a href="#products" class="btn-secondary">
+      📂 See Products
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Happy Buyers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Product Lines</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Fast</div>
+      <div class="stat-label">Same-Day Pickup</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">✅ Wholesale Prices</div>
+  <div class="trust-item">📍 Mlolongo Market</div>
+  <div class="trust-item">📱 M-Pesa Accepted</div>
+  <div class="trust-item">🚀 Ready Stock</div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-inner">
+    <div class="section-tag">Our Products</div>
+    <h2 class="section-title">Everything You Need<br>for Energy &amp; Power</h2>
+    <p class="section-body">We stock a wide range of accessories for gas, electricity, and oil applications — sourced for quality and priced for resellers and bulk buyers.</p>
+
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon">🔥</div>
+        <h3>Gas Accessories</h3>
+        <p>Regulators, hose pipes, burners, valves, and fittings</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">⚡</div>
+        <h3>Electrical Fittings</h3>
+        <p>Cables, sockets, switches, connectors, and wiring accessories</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">🛢️</div>
+        <h3>Oil & Fuel Parts</h3>
+        <p>Filters, pumps, hoses, and engine oil accessories</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">🔩</div>
+        <h3>Fittings & Hardware</h3>
+        <p>Brass fittings, pipe connectors, clamps, and tools</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">💡</div>
+        <h3>Lighting & Power</h3>
+        <p>Bulbs, holders, extension cords, and power strips</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon">📦</div>
+        <h3>Bulk & Wholesale</h3>
+        <p>Large quantity orders with special trade pricing</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY KONNECT -->
+<section class="why-section">
+  <div class="section-inner">
+    <div class="section-tag" style="color:var(--orange)">Why Choose Us</div>
+    <h2 class="section-title">Trusted by Traders<br>Across Mlolongo</h2>
+    <p class="section-body">From hardware shops to electricians, gas distributors to landlords — Konnect Group is the go-to wholesale supplier along the Mombasa Road corridor.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="w-icon">🏷️</div>
+        <h4>Wholesale Pricing</h4>
+        <p>Buy at trade prices whether you're a reseller, contractor, or buying in bulk for your property.</p>
+      </div>
+      <div class="why-card">
+        <div class="w-icon">📦</div>
+        <h4>Ready Stock</h4>
+        <p>No waiting for shipments. Most products are available for same-day pickup from our Mlolongo location.</p>
+      </div>
+      <div class="why-card">
+        <div class="w-icon">✅</div>
+        <h4>Quality Assured</h4>
+        <p>All products are sourced from reliable suppliers and tested for quality before reaching our shelves.</p>
+      </div>
+      <div class="why-card">
+        <div class="w-icon">📱</div>
+        <h4>Easy Ordering</h4>
+        <p>Simply WhatsApp us your list. We confirm availability, give you the price, and you collect or arrange delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section>
+  <div class="section-inner">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">Order in 3 Simple Steps</h2>
+    <p class="section-body">Getting your stock from Konnect Group is quick and easy — no complicated process.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Send Your List</h4>
+        <p>WhatsApp us the products and quantities you need — text, voice note, or photo of your list.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Get a Quote</h4>
+        <p>We confirm availability and send you pricing. Bulk orders get special rates.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Pay &amp; Collect</h4>
+        <p>Pay via M-Pesa or cash. Pick up at our Mlolongo Market location or arrange delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CTA -->
+<div class="cta-section">
+  <h2>Ready to Stock Up, Frida's Got You</h2>
+  <p>Quality accessories. Wholesale prices. Right here in Mlolongo.<br>Send us a WhatsApp message and let's sort your order today.</p>
+  <a href="https://wa.me/254721423028?text=Hi%20Konnect%20Group%2C%20I%27d%20like%20to%20place%20an%20order.%20Please%20assist." class="wa-btn">
+    <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Chat with Konnect Group
+  </a>
+  <p style="margin-top:20px;font-size:13px;color:rgba(255,255,255,0.6)">📍 Mlolongo Market · ☎️ +254 721 423028 · Open Mon–Sat</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Konnect <span>Group</span></div>
+  <div class="footer-info">
+    Energy (Gas, Electricity &amp; Oil) Accessories<br>
+    Mlolongo Market, Machakos County<br>
+    <a href="tel:+254721423028">+254 721 423028</a> ·
+    <a href="https://wa.me/254721423028">WhatsApp</a>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-bottom">Web presence powered by Albuk Global · albuksystems.github.io</div>
+</footer>
+
+<!-- WA FLOAT BUTTON -->
+<a href="https://wa.me/254721423028?text=Hi%20Konnect%20Group%2C%20I%27d%20like%20to%20enquire%20about%20your%20products." class="wa-float" title="Chat on WhatsApp">💬</a>
+
+</body>
+</html>
